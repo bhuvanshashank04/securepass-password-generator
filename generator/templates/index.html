@@ -1,0 +1,189 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secure Password Generator</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/6d7b9d0f6d.js" crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+<header>
+
+    <div class="logo">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>SecurePass</span>
+    </div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#features">Features</a>
+        <a href="#tips">Security Tips</a>
+    </nav>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="left">
+
+        <h1>
+            Generate
+            <span>Strong Passwords</span>
+            Instantly
+        </h1>
+
+        <p>
+            Create secure random passwords that contain uppercase,
+            lowercase, numbers and special characters to keep your
+            accounts protected.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="password-box">
+
+                <input
+                        type="text"
+                        id="password"
+                        readonly
+                        value="{{ password }}"
+                        placeholder="Click Generate Password">
+
+                <button type="submit">
+                    Generate
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="actions">
+
+            <button onclick="copyPassword()">
+                Copy Password
+            </button>
+
+            <button onclick="togglePassword()">
+                Show / Hide
+            </button>
+
+        </div>
+
+        <div class="strength">
+            Password Length : 8 Characters
+        </div>
+
+    </div>
+
+    <div class="right">
+
+        <div class="glass-card">
+
+            <h2>Security Highlights</h2>
+
+            <ul>
+
+                <li>✔ 1 Uppercase Letter</li>
+
+                <li>✔ 1 Lowercase Letter</li>
+
+                <li>✔ 1 Number</li>
+
+                <li>✔ 1 Special Character</li>
+
+                <li>✔ Randomized Order</li>
+
+                <li>✔ Secure Generation</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="features" class="features">
+
+    <div class="card">
+        <i class="fa-solid fa-lock"></i>
+        <h3>Highly Secure</h3>
+        <p>
+            Passwords are generated using Python's random module
+            with strong combinations.
+        </p>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-copy"></i>
+        <h3>One Click Copy</h3>
+        <p>
+            Copy generated passwords instantly without typing.
+        </p>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-bolt"></i>
+        <h3>Fast Generation</h3>
+        <p>
+            Generate secure passwords in milliseconds.
+        </p>
+    </div>
+
+</section>
+
+
+<section id="tips" class="tips">
+
+    <h2>Password Security Tips</h2>
+
+    <div class="tips-grid">
+
+        <div class="tip">
+            Never share your passwords.
+        </div>
+
+        <div class="tip">
+            Change passwords regularly.
+        </div>
+
+        <div class="tip">
+            Enable Two-Factor Authentication.
+        </div>
+
+        <div class="tip">
+            Use different passwords for every account.
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    Developed using
+    Django • HTML • CSS • JavaScript • Python
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>
