@@ -8,6 +8,16 @@ SecurePass is a Django-based web application that generates secure random passwo
 
 https://securepass-pzgz.onrender.com/
 
+## Screenshots
+
+### Home page
+
+![SecurePass home page](screenshot-home.png)
+
+### Features and security tips
+
+![SecurePass features and security tips](screenshot-features.png)
+
 ## Features
 
 - Generate secure passwords
