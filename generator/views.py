@@ -1,5 +1,5 @@
 from django.shortcuts import render
-import random
+import secrets
 import string
 
 
@@ -10,16 +10,16 @@ def generate_password(length, upper, lower, number, special):
     password = []
 
     if upper:
-        password.append(random.choice(string.ascii_uppercase))
+        password.append(secrets.choice(string.ascii_uppercase))
 
     if lower:
-        password.append(random.choice(string.ascii_lowercase))
+        password.append(secrets.choice(string.ascii_lowercase))
 
     if number:
-        password.append(random.choice(string.digits))
+        password.append(secrets.choice(string.digits))
 
     if special:
-        password.append(random.choice(SPECIAL_CHARACTERS))
+        password.append(secrets.choice(SPECIAL_CHARACTERS))
 
     all_characters = ""
 
@@ -45,9 +45,10 @@ def generate_password(length, upper, lower, number, special):
     remaining = length - len(password)
 
     for _ in range(remaining):
-        password.append(random.choice(all_characters))
+        password.append(secrets.choice(all_characters))
 
-    random.shuffle(password)
+    # Shuffle so the required characters are not always first.
+    secrets.SystemRandom().shuffle(password)
 
     return "".join(password)
 
@@ -100,13 +101,6 @@ def home(request):
     strength = ""
 
     if request.method == "POST":
-
-        length = int(request.POST.get("length", 8))
-
-        upper = request.POST.get("uppercase") == "on"
-        lower = request.POST.get("lowercase") == "on"
-        number = request.POST.get("numbers") == "on"
-        special = request.POST.get("special") == "on"
 
         password = generate_password(
             length,
